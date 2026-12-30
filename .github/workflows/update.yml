@@ -5,7 +5,7 @@ on:
     #- cron: "17 * * * *" # Hourly
     - cron: "0 3 * * 0,1,3,5"
   workflow_dispatch:
-  #push:
+  push:
 
 permissions:
   contents: write
@@ -58,6 +58,7 @@ jobs:
 
       - name: Set the last check date
         run: |
+          git pull
           date > last-check.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
