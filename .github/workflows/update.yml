@@ -87,7 +87,7 @@ jobs:
 
       - name: Setting up the project's name
         run: |
-          sed -i 's/{PROJECT_NAME}/${{ vars.PROJECT_NAME }}/; s/{NAMESPACE}/${{ vars.BINDING_NAMESPACE }}/;' wrangler.toml
+          sed -i 's/{PROJECT_NAME}/${{ vars.PROJECT_NAME }}/; s/{NAMESPACE}/${{ vars.BINDING_ID }}/;' wrangler.toml
           today=$(date +%F)
           sed -i "s/^compatibility_date = .*/compatibility_date = \"$today\"/" wrangler.toml
 
