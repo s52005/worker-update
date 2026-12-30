@@ -1,4 +1,5 @@
 name = "{PROJECT_NAME}"
 compatibility_date = "2026-12-30"
+main = "worker.js"
 [observability]
 enabled = true
