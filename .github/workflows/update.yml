@@ -54,6 +54,9 @@ jobs:
           cd ..
 
       - name: Checkout the repository
+        uses: actions/checkout@v6
+
+      - name: Set the last check date
         run: |
           date > last-check.txt
           git config user.name "github-actions[bot]"
