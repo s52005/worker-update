@@ -1,5 +1,8 @@
 name = "{PROJECT_NAME}"
 compatibility_date = "2026-12-30"
 main = "worker.js"
+[[kv_namespaces]]
+binding = "KV"
+id = "{NAMESPACE}"
 [observability]
-enabled = true
+enabled = false
