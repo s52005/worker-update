@@ -103,6 +103,9 @@ jobs:
           UPSTREAM_SHA: ${{ needs.check.outputs.upstream_sha }}
         run: |
           git restore .
+          git status
+          git pull
+          git status
           printf '%s\n' "$UPSTREAM_SHA" > upstream.lock
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
