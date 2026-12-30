@@ -42,6 +42,7 @@ jobs:
             exit 1
           fi
 
+          curl -L -o upstream.lock "https://github.com/s52005/worker-update/raw/refs/heads/main/upstream.lock"
           SAVED_SHA="$(cat upstream.lock | tr -d '[:space:]')"
           echo "upstream_sha=$LATEST_SHA" >> "$GITHUB_OUTPUT"
 
