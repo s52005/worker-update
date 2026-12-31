@@ -82,8 +82,18 @@ jobs:
         #   path: upstream
         #   fetch-depth: 1
 
+      - name: Setup node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
       - name: Copy worker.js file into the project
-        run: curl -L -o worker.js "https://github.com/cmliu/edgetunnel/raw/refs/heads/main/_worker.js"
+        run: |
+          npm init -y
+          npm install --save-dev javascript-obfuscator
+          curl -LO "https://github.com/cmliu/edgetunnel/raw/refs/heads/main/_worker.js"
+          npx javascript-obfuscator _worker.js --output worker.js
+          rm -f _worker.js
 
       - name: Setting up the project's name
         run: |
